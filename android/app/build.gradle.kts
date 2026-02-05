@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.starter_kit_supabase_version"
+    namespace = "com.example.personal_finance_assistant"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.starter_kit_supabase_version"
+        applicationId = "com.example.personal_finance_assistant"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:starter_kit_supabase_version/src/core/core.dart';
-import 'package:starter_kit_supabase_version/src/core/network/supabase_provider.dart';
+import 'package:personal_finance_assistant/src/core/core.dart';
+import 'package:personal_finance_assistant/src/core/network/supabase_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../domain/entities/entities.dart';

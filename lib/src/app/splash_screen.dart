@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:starter_kit_supabase_version/src/app/app.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/auth.dart';
+import 'package:personal_finance_assistant/src/app/app.dart';
+import 'package:personal_finance_assistant/src/features/auth/auth.dart';
 
 @RoutePage()
 class SplashScreen extends ConsumerWidget {
@@ -37,7 +37,7 @@ class SplashScreen extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Welcome to the Mobile App Starter Kit Supabase Version",
+              "Welcome to the Mobile App Personal Finance Assistant",
               textAlign: TextAlign.center,
               style: AppTextStyle.headlineLarge,
             ),

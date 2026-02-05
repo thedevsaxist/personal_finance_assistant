@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:starter_kit_supabase_version/src/app/theme/app_colors.dart';
+import 'package:personal_finance_assistant/src/app/theme/app_colors.dart';
 
 part 'in_app_notification.g.dart';
 

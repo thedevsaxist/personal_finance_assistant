@@ -1,5 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:starter_kit_supabase_version/src/core/core.dart';
+import 'package:personal_finance_assistant/src/core/core.dart';
 
 import '../../domain/entities/entities.dart';
 import '../../domain/usecases/usecases.dart';

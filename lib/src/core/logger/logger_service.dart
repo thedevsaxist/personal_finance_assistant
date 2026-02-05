@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:logger/logger.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:starter_kit_supabase_version/src/app/app.dart';
+import 'package:personal_finance_assistant/src/app/app.dart';
 
 part 'logger_service.g.dart';
 

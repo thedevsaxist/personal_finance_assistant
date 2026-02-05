@@ -1,6 +1,6 @@
 // App barrel file
 export 'bootstrap.dart';
-export 'main_project_file.dart';
+export 'personal_finance_assistant.dart';
 export 'splash_screen.dart';
 export 'config/app_config.dart';
 export 'config/easy_loading_configuration.dart';

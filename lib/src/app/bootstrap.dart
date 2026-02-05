@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:starter_kit_supabase_version/src/app/app.dart';
-import 'package:starter_kit_supabase_version/src/core/core.dart';
+import 'package:personal_finance_assistant/src/app/app.dart';
+import 'package:personal_finance_assistant/src/core/core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> bootstrap() async {

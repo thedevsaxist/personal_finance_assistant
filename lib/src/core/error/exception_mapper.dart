@@ -1,4 +1,4 @@
-import 'package:starter_kit_supabase_version/src/core/network/api_results.dart';
+import 'package:personal_finance_assistant/src/core/network/api_results.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 NetworkException mapException(Object e) {

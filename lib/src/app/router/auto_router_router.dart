@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:starter_kit_supabase_version/src/app/app.dart';
-import 'package:starter_kit_supabase_version/src/core/core.dart';
+import 'package:personal_finance_assistant/src/app/app.dart';
+import 'package:personal_finance_assistant/src/core/core.dart';
 
 final routerProvider = Provider<AutoRouterRouter>((ref) {
   final authGuard = AuthGuard(ref);
@@ -31,7 +31,7 @@ class AutoRouterRouter extends RootStackRouter {
 
     // main app routes
     AutoRoute(path: AppRoutes.homeScreen, page: HomeRoute.page),
-    AutoRoute(path: AppRoutes.feedPage, page: FeedRoute.page),
+    AutoRoute(path: AppRoutes.transactionHistoryPage, page: TransactionHistoryRoute.page),
     AutoRoute(path: AppRoutes.notificationScreen, page: NotificationRoute.page),
     AutoRoute(path: AppRoutes.profileScreen, page: ProfileRoute.page),
 

@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:starter_kit_supabase_version/src/app/app.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/auth.dart';
+import 'package:personal_finance_assistant/src/app/app.dart';
+import 'package:personal_finance_assistant/src/features/auth/auth.dart';
 
 class AuthGuard extends AutoRouteGuard {
   final Ref ref;

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/data/models/response_models/refresh_token_res_model.dart';
+import 'package:personal_finance_assistant/src/features/auth/data/models/response_models/refresh_token_res_model.dart';
 
 part 'refresh_token_res_entity.freezed.dart';
 

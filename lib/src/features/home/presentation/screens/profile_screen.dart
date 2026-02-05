@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:starter_kit_supabase_version/src/features/home/presentation/notifiers/profile_screen_notifier.dart';
-import 'package:starter_kit_supabase_version/src/shared/widgets/primary_button.dart';
+import 'package:personal_finance_assistant/src/features/home/presentation/notifiers/profile_screen_notifier.dart';
+import 'package:personal_finance_assistant/src/shared/widgets/primary_button.dart';
 
 @RoutePage()
 class ProfileScreen extends ConsumerStatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:starter_kit_supabase_version/src/app/app.dart';
+import 'package:personal_finance_assistant/src/app/app.dart';
 
 /// Primary button widget for the Outbound travel app.
 ///

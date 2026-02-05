@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:icons_plus/icons_plus.dart';
-import 'package:starter_kit_supabase_version/src/app/router/auto_router_router.gr.dart';
-import 'package:starter_kit_supabase_version/src/app/theme/app_colors.dart';
-import 'package:starter_kit_supabase_version/src/app/theme/font_weights.dart';
-import 'package:starter_kit_supabase_version/src/app/theme/text_styles.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/presentation/notifiers/sign_up_notifier.dart';
-import 'package:starter_kit_supabase_version/src/shared/utils/email_validator.dart';
-import 'package:starter_kit_supabase_version/src/shared/widgets/app_text_field.dart';
-import 'package:starter_kit_supabase_version/src/shared/widgets/primary_button.dart';
-import 'package:starter_kit_supabase_version/src/shared/widgets/socials_auth_button.dart';
+import 'package:personal_finance_assistant/src/app/router/auto_router_router.gr.dart';
+import 'package:personal_finance_assistant/src/app/theme/app_colors.dart';
+import 'package:personal_finance_assistant/src/app/theme/font_weights.dart';
+import 'package:personal_finance_assistant/src/app/theme/text_styles.dart';
+import 'package:personal_finance_assistant/src/features/auth/presentation/notifiers/sign_up_notifier.dart';
+import 'package:personal_finance_assistant/src/shared/utils/email_validator.dart';
+import 'package:personal_finance_assistant/src/shared/widgets/app_text_field.dart';
+import 'package:personal_finance_assistant/src/shared/widgets/primary_button.dart';
+import 'package:personal_finance_assistant/src/shared/widgets/socials_auth_button.dart';
 import 'package:uicons/uicons.dart';
 
 @RoutePage()

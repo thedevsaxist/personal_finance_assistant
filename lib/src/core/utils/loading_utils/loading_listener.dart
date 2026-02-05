@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:starter_kit_supabase_version/src/core/notification/in_app_notification.dart';
-import 'package:starter_kit_supabase_version/src/core/utils/loading_utils/loading_provider.dart';
+import 'package:personal_finance_assistant/src/core/notification/in_app_notification.dart';
+import 'package:personal_finance_assistant/src/core/utils/loading_utils/loading_provider.dart';
 
 class GlobalLoadingListener extends ConsumerWidget {
   final Widget child;

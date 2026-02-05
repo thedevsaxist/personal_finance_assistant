@@ -11,20 +11,20 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i9;
 import 'package:flutter/material.dart' as _i10;
-import 'package:starter_kit_supabase_version/src/app/splash_screen.dart' as _i8;
-import 'package:starter_kit_supabase_version/src/features/auth/presentation/screens/login_screen.dart'
-    as _i4;
-import 'package:starter_kit_supabase_version/src/features/auth/presentation/screens/sign_up_screen.dart'
-    as _i7;
-import 'package:starter_kit_supabase_version/src/features/home/presentation/screens/feed_page.dart'
-    as _i2;
-import 'package:starter_kit_supabase_version/src/features/home/presentation/screens/home_screen.dart'
+import 'package:personal_finance_assistant/src/app/splash_screen.dart' as _i7;
+import 'package:personal_finance_assistant/src/features/auth/presentation/screens/login_screen.dart'
     as _i3;
-import 'package:starter_kit_supabase_version/src/features/home/presentation/screens/notification_screen.dart'
-    as _i5;
-import 'package:starter_kit_supabase_version/src/features/home/presentation/screens/profile_screen.dart'
+import 'package:personal_finance_assistant/src/features/auth/presentation/screens/sign_up_screen.dart'
     as _i6;
-import 'package:starter_kit_supabase_version/src/shared/widgets/app_bottom_nav_bar.dart'
+import 'package:personal_finance_assistant/src/features/home/presentation/screens/home_screen.dart'
+    as _i2;
+import 'package:personal_finance_assistant/src/features/home/presentation/screens/notification_screen.dart'
+    as _i4;
+import 'package:personal_finance_assistant/src/features/home/presentation/screens/profile_screen.dart'
+    as _i5;
+import 'package:personal_finance_assistant/src/features/home/presentation/screens/transaction_history.dart'
+    as _i8;
+import 'package:personal_finance_assistant/src/shared/widgets/app_bottom_nav_bar.dart'
     as _i1;
 
 /// generated route for
@@ -80,23 +80,7 @@ class AppBottomNavRouteArgs {
 }
 
 /// generated route for
-/// [_i2.FeedPage]
-class FeedRoute extends _i9.PageRouteInfo<void> {
-  const FeedRoute({List<_i9.PageRouteInfo>? children})
-    : super(FeedRoute.name, initialChildren: children);
-
-  static const String name = 'FeedRoute';
-
-  static _i9.PageInfo page = _i9.PageInfo(
-    name,
-    builder: (data) {
-      return const _i2.FeedPage();
-    },
-  );
-}
-
-/// generated route for
-/// [_i3.HomeScreen]
+/// [_i2.HomeScreen]
 class HomeRoute extends _i9.PageRouteInfo<void> {
   const HomeRoute({List<_i9.PageRouteInfo>? children})
     : super(HomeRoute.name, initialChildren: children);
@@ -106,13 +90,13 @@ class HomeRoute extends _i9.PageRouteInfo<void> {
   static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i3.HomeScreen();
+      return const _i2.HomeScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i4.LoginScreen]
+/// [_i3.LoginScreen]
 class LoginRoute extends _i9.PageRouteInfo<void> {
   const LoginRoute({List<_i9.PageRouteInfo>? children})
     : super(LoginRoute.name, initialChildren: children);
@@ -122,13 +106,13 @@ class LoginRoute extends _i9.PageRouteInfo<void> {
   static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i4.LoginScreen();
+      return const _i3.LoginScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i5.NotificationScreen]
+/// [_i4.NotificationScreen]
 class NotificationRoute extends _i9.PageRouteInfo<void> {
   const NotificationRoute({List<_i9.PageRouteInfo>? children})
     : super(NotificationRoute.name, initialChildren: children);
@@ -138,13 +122,13 @@ class NotificationRoute extends _i9.PageRouteInfo<void> {
   static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i5.NotificationScreen();
+      return const _i4.NotificationScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i6.ProfileScreen]
+/// [_i5.ProfileScreen]
 class ProfileRoute extends _i9.PageRouteInfo<void> {
   const ProfileRoute({List<_i9.PageRouteInfo>? children})
     : super(ProfileRoute.name, initialChildren: children);
@@ -154,13 +138,13 @@ class ProfileRoute extends _i9.PageRouteInfo<void> {
   static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i6.ProfileScreen();
+      return const _i5.ProfileScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i7.SignUpScreen]
+/// [_i6.SignUpScreen]
 class SignUpRoute extends _i9.PageRouteInfo<void> {
   const SignUpRoute({List<_i9.PageRouteInfo>? children})
     : super(SignUpRoute.name, initialChildren: children);
@@ -170,13 +154,13 @@ class SignUpRoute extends _i9.PageRouteInfo<void> {
   static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i7.SignUpScreen();
+      return const _i6.SignUpScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i8.SplashScreen]
+/// [_i7.SplashScreen]
 class SplashRoute extends _i9.PageRouteInfo<void> {
   const SplashRoute({List<_i9.PageRouteInfo>? children})
     : super(SplashRoute.name, initialChildren: children);
@@ -186,7 +170,23 @@ class SplashRoute extends _i9.PageRouteInfo<void> {
   static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i8.SplashScreen();
+      return const _i7.SplashScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i8.TransactionHistoryPage]
+class TransactionHistoryRoute extends _i9.PageRouteInfo<void> {
+  const TransactionHistoryRoute({List<_i9.PageRouteInfo>? children})
+    : super(TransactionHistoryRoute.name, initialChildren: children);
+
+  static const String name = 'TransactionHistoryRoute';
+
+  static _i9.PageInfo page = _i9.PageInfo(
+    name,
+    builder: (data) {
+      return const _i8.TransactionHistoryPage();
     },
   );
 }

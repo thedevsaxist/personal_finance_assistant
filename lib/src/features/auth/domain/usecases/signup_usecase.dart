@@ -1,12 +1,12 @@
-import 'package:starter_kit_supabase_version/src/core/utils/constants.dart';
+import 'package:personal_finance_assistant/src/core/utils/constants.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:starter_kit_supabase_version/src/core/network/api_results.dart';
-import 'package:starter_kit_supabase_version/src/core/logger/logger_service.dart';
-import 'package:starter_kit_supabase_version/src/core/storage/local_storage.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/domain/entities/request_entities/sign_up_req_entity.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/domain/repo/auth_repo.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/data/repositories/auth_repo_impl.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/domain/entities/response_entities/sign_up_res_entity.dart';
+import 'package:personal_finance_assistant/src/core/network/api_results.dart';
+import 'package:personal_finance_assistant/src/core/logger/logger_service.dart';
+import 'package:personal_finance_assistant/src/core/storage/local_storage.dart';
+import 'package:personal_finance_assistant/src/features/auth/domain/entities/request_entities/sign_up_req_entity.dart';
+import 'package:personal_finance_assistant/src/features/auth/domain/repo/auth_repo.dart';
+import 'package:personal_finance_assistant/src/features/auth/data/repositories/auth_repo_impl.dart';
+import 'package:personal_finance_assistant/src/features/auth/domain/entities/response_entities/sign_up_res_entity.dart';
 
 part 'signup_usecase.g.dart';
 

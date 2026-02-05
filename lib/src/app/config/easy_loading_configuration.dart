@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:starter_kit_supabase_version/src/app/app.dart';
+import 'package:personal_finance_assistant/src/app/app.dart';
 
 void configureEasyLoading({required bool isDarkMode}) {
   EasyLoading.instance

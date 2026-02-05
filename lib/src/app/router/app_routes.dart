@@ -7,7 +7,7 @@ class AppRoutes {
   static final signupScreen = "/signup";
 
   static final homeScreen = "/home";
-  static final feedPage = '/feed';
+  static final transactionHistoryPage = '/transaction-history';
   static final profileScreen = '/profile';
   static final notificationScreen = '/notification';
 

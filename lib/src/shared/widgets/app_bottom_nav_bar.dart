@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:starter_kit_supabase_version/src/features/home/home.dart';
+import 'package:personal_finance_assistant/src/features/home/home.dart';
 
 @RoutePage()
 class AppBottomNavBar extends StatefulWidget {
@@ -15,7 +15,7 @@ class AppBottomNavBar extends StatefulWidget {
 class _AppBottomNavBarState extends State<AppBottomNavBar> {
   late int _currentIndex;
 
-  final List<Widget> _pages = const [HomeScreen(), FeedPage(), NotificationScreen(), ProfileScreen()];
+  final List<Widget> _pages = const [HomeScreen(), TransactionHistoryPage(), NotificationScreen(), ProfileScreen()];
 
   @override
   void initState() {

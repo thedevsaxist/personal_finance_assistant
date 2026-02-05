@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/domain/repo/auth_repo.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/data/repositories/auth_repo_impl.dart';
+import 'package:personal_finance_assistant/src/features/auth/domain/repo/auth_repo.dart';
+import 'package:personal_finance_assistant/src/features/auth/data/repositories/auth_repo_impl.dart';
 
 part 'log_out_usecase.g.dart';
 

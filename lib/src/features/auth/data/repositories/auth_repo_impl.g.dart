@@ -33,7 +33,7 @@ final class AuthRepoImplProvider
   AuthRepoImpl create() => AuthRepoImpl();
 }
 
-String _$authRepoImplHash() => r'9fe348bcd0032019ee1edcefce553b10040062c0';
+String _$authRepoImplHash() => r'672eb81a61248c27e99065d56619024a387be410';
 
 abstract class _$AuthRepoImpl extends $AsyncNotifier<AuthRepoImpl> {
   FutureOr<AuthRepoImpl> build();

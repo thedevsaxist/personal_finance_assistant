@@ -1,5 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/data/data_sources/session_manager.dart';
+import 'package:personal_finance_assistant/src/features/auth/data/data_sources/session_manager.dart';
 
 part 'profile_screen_notifier.g.dart';
 

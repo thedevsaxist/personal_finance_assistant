@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "starter_kit_supabase_version",
+      "name": "personal_finance_assistant",
       "request": "launch",
       "type": "dart",
       "program": "lib/main_dev.dart",
@@ -15,7 +15,7 @@
       ],
     },
     {
-      "name": "starter_kit_supabase_version (profile mode)",
+      "name": "personal_finance_assistant (profile mode)",
       "request": "launch",
       "type": "dart",
       "flutterMode": "profile",
@@ -27,7 +27,7 @@
       ],
     },
     {
-      "name": "starter_kit_supabase_version (release mode)",
+      "name": "personal_finance_assistant (release mode)",
       "request": "launch",
       "type": "dart",
       "flutterMode": "release",

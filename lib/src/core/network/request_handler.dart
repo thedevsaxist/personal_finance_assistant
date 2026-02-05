@@ -1,7 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:starter_kit_supabase_version/src/core/core.dart';
-import 'package:starter_kit_supabase_version/src/core/error/exception_mapper.dart';
-import 'package:starter_kit_supabase_version/src/core/utils/loading_utils/loading_provider.dart';
+import 'package:personal_finance_assistant/src/core/core.dart';
 
 /// A mixin to handle API requests with loading state and error mapping.
 ///

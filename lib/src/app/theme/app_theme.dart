@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:starter_kit_supabase_version/src/app/theme/app_colors.dart';
+import 'package:personal_finance_assistant/src/app/theme/app_colors.dart';
 
 import 'text_styles.dart';
 

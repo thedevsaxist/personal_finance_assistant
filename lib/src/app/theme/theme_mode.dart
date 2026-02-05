@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:starter_kit_supabase_version/src/core/core.dart';
+import 'package:personal_finance_assistant/src/core/core.dart';
 
 part 'theme_mode.g.dart';
 

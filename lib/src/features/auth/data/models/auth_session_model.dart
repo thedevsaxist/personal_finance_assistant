@@ -1,6 +1,6 @@
 // ignore_for_file: req_res_model_naming
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:starter_kit_supabase_version/src/features/auth/data/models/user_model.dart';
+import 'package:personal_finance_assistant/src/features/auth/data/models/user_model.dart';
 
 part 'auth_session_model.freezed.dart';
 part 'auth_session_model.g.dart';
