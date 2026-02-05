@@ -8,9 +8,9 @@ part 'sign_up_res_model.g.dart';
 abstract class SignUpResModel with _$SignUpResModel {
   const factory SignUpResModel({
     required UserModel user,
-    // required String accessToken,
-    // required String refreshToken,
-    // required String expiryTime,
+    required String accessToken,
+    required String refreshToken,
+    required DateTime expiryTime,
   }) = _SignUpResModel;
 
   factory SignUpResModel.fromJson(Map<String, dynamic> json) => _$SignUpResModelFromJson(json);

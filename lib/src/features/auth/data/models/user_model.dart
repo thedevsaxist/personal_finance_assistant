@@ -14,6 +14,10 @@ abstract class UserModel with _$UserModel {
     required String lastName,
     required String email,
     required String phoneNumber,
+    required int age,
+    required String occupation,
+    required double balance,
+    String? profileImageUrl,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);

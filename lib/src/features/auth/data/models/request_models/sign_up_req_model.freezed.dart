@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SignUpReqModel {
 
- String get password; String get firstName; String get lastName; String get email; String get phoneNumber;
+ String get password; String get firstName; String get lastName; String get email; String get phoneNumber; int get age; String get occupation; double get balance;
 /// Create a copy of SignUpReqModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $SignUpReqModelCopyWith<SignUpReqModel> get copyWith => _$SignUpReqModelCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignUpReqModel&&(identical(other.password, password) || other.password == password)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignUpReqModel&&(identical(other.password, password) || other.password == password)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.age, age) || other.age == age)&&(identical(other.occupation, occupation) || other.occupation == occupation)&&(identical(other.balance, balance) || other.balance == balance));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,password,firstName,lastName,email,phoneNumber);
+int get hashCode => Object.hash(runtimeType,password,firstName,lastName,email,phoneNumber,age,occupation,balance);
 
 @override
 String toString() {
-  return 'SignUpReqModel(password: $password, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber)';
+  return 'SignUpReqModel(password: $password, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber, age: $age, occupation: $occupation, balance: $balance)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $SignUpReqModelCopyWith<$Res>  {
   factory $SignUpReqModelCopyWith(SignUpReqModel value, $Res Function(SignUpReqModel) _then) = _$SignUpReqModelCopyWithImpl;
 @useResult
 $Res call({
- String password, String firstName, String lastName, String email, String phoneNumber
+ String password, String firstName, String lastName, String email, String phoneNumber, int age, String occupation, double balance
 });
 
 
@@ -65,14 +65,17 @@ class _$SignUpReqModelCopyWithImpl<$Res>
 
 /// Create a copy of SignUpReqModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? password = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? phoneNumber = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? password = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? phoneNumber = null,Object? age = null,Object? occupation = null,Object? balance = null,}) {
   return _then(_self.copyWith(
 password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
-as String,
+as String,age: null == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
+as int,occupation: null == occupation ? _self.occupation : occupation // ignore: cast_nullable_to_non_nullable
+as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 
@@ -157,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String password,  String firstName,  String lastName,  String email,  String phoneNumber)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String password,  String firstName,  String lastName,  String email,  String phoneNumber,  int age,  String occupation,  double balance)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SignUpReqModel() when $default != null:
-return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.phoneNumber);case _:
+return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.phoneNumber,_that.age,_that.occupation,_that.balance);case _:
   return orElse();
 
 }
@@ -178,10 +181,10 @@ return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String password,  String firstName,  String lastName,  String email,  String phoneNumber)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String password,  String firstName,  String lastName,  String email,  String phoneNumber,  int age,  String occupation,  double balance)  $default,) {final _that = this;
 switch (_that) {
 case _SignUpReqModel():
-return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.phoneNumber);case _:
+return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.phoneNumber,_that.age,_that.occupation,_that.balance);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +201,10 @@ return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String password,  String firstName,  String lastName,  String email,  String phoneNumber)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String password,  String firstName,  String lastName,  String email,  String phoneNumber,  int age,  String occupation,  double balance)?  $default,) {final _that = this;
 switch (_that) {
 case _SignUpReqModel() when $default != null:
-return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.phoneNumber);case _:
+return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.phoneNumber,_that.age,_that.occupation,_that.balance);case _:
   return null;
 
 }
@@ -213,7 +216,7 @@ return $default(_that.password,_that.firstName,_that.lastName,_that.email,_that.
 @JsonSerializable()
 
 class _SignUpReqModel implements SignUpReqModel {
-  const _SignUpReqModel({required this.password, required this.firstName, required this.lastName, required this.email, required this.phoneNumber});
+  const _SignUpReqModel({required this.password, required this.firstName, required this.lastName, required this.email, required this.phoneNumber, required this.age, required this.occupation, required this.balance});
   factory _SignUpReqModel.fromJson(Map<String, dynamic> json) => _$SignUpReqModelFromJson(json);
 
 @override final  String password;
@@ -221,6 +224,9 @@ class _SignUpReqModel implements SignUpReqModel {
 @override final  String lastName;
 @override final  String email;
 @override final  String phoneNumber;
+@override final  int age;
+@override final  String occupation;
+@override final  double balance;
 
 /// Create a copy of SignUpReqModel
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +241,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignUpReqModel&&(identical(other.password, password) || other.password == password)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignUpReqModel&&(identical(other.password, password) || other.password == password)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.age, age) || other.age == age)&&(identical(other.occupation, occupation) || other.occupation == occupation)&&(identical(other.balance, balance) || other.balance == balance));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,password,firstName,lastName,email,phoneNumber);
+int get hashCode => Object.hash(runtimeType,password,firstName,lastName,email,phoneNumber,age,occupation,balance);
 
 @override
 String toString() {
-  return 'SignUpReqModel(password: $password, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber)';
+  return 'SignUpReqModel(password: $password, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber, age: $age, occupation: $occupation, balance: $balance)';
 }
 
 
@@ -255,7 +261,7 @@ abstract mixin class _$SignUpReqModelCopyWith<$Res> implements $SignUpReqModelCo
   factory _$SignUpReqModelCopyWith(_SignUpReqModel value, $Res Function(_SignUpReqModel) _then) = __$SignUpReqModelCopyWithImpl;
 @override @useResult
 $Res call({
- String password, String firstName, String lastName, String email, String phoneNumber
+ String password, String firstName, String lastName, String email, String phoneNumber, int age, String occupation, double balance
 });
 
 
@@ -272,14 +278,17 @@ class __$SignUpReqModelCopyWithImpl<$Res>
 
 /// Create a copy of SignUpReqModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? password = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? phoneNumber = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? password = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? phoneNumber = null,Object? age = null,Object? occupation = null,Object? balance = null,}) {
   return _then(_SignUpReqModel(
 password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
-as String,
+as String,age: null == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
+as int,occupation: null == occupation ? _self.occupation : occupation // ignore: cast_nullable_to_non_nullable
+as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 

@@ -34,4 +34,8 @@ class BalanceStorage {
 
     return jsonList.cast<String>().map((jsonStr) => FinancialTransaction.fromJson(jsonDecode(jsonStr))).toList();
   }
+
+  static Future<void> clear() async {
+    await _box.clear();
+  }
 }

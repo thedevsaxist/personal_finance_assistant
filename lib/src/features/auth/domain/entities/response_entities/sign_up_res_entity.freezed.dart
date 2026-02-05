@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SignUpResEntity {
 
- UserEntity get user;
+ UserEntity get user; String get accessToken; String get refreshToken; DateTime get expiryTime;
 /// Create a copy of SignUpResEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $SignUpResEntityCopyWith<SignUpResEntity> get copyWith => _$SignUpResEntityCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignUpResEntity&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignUpResEntity&&(identical(other.user, user) || other.user == user)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.expiryTime, expiryTime) || other.expiryTime == expiryTime));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode => Object.hash(runtimeType,user,accessToken,refreshToken,expiryTime);
 
 @override
 String toString() {
-  return 'SignUpResEntity(user: $user)';
+  return 'SignUpResEntity(user: $user, accessToken: $accessToken, refreshToken: $refreshToken, expiryTime: $expiryTime)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $SignUpResEntityCopyWith<$Res>  {
   factory $SignUpResEntityCopyWith(SignUpResEntity value, $Res Function(SignUpResEntity) _then) = _$SignUpResEntityCopyWithImpl;
 @useResult
 $Res call({
- UserEntity user
+ UserEntity user, String accessToken, String refreshToken, DateTime expiryTime
 });
 
 
@@ -62,10 +62,13 @@ class _$SignUpResEntityCopyWithImpl<$Res>
 
 /// Create a copy of SignUpResEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? user = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? user = null,Object? accessToken = null,Object? refreshToken = null,Object? expiryTime = null,}) {
   return _then(_self.copyWith(
 user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as UserEntity,
+as UserEntity,accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
+as String,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
+as String,expiryTime: null == expiryTime ? _self.expiryTime : expiryTime // ignore: cast_nullable_to_non_nullable
+as DateTime,
   ));
 }
 /// Create a copy of SignUpResEntity
@@ -159,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserEntity user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserEntity user,  String accessToken,  String refreshToken,  DateTime expiryTime)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SignUpResEntity() when $default != null:
-return $default(_that.user);case _:
+return $default(_that.user,_that.accessToken,_that.refreshToken,_that.expiryTime);case _:
   return orElse();
 
 }
@@ -180,10 +183,10 @@ return $default(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserEntity user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserEntity user,  String accessToken,  String refreshToken,  DateTime expiryTime)  $default,) {final _that = this;
 switch (_that) {
 case _SignUpResEntity():
-return $default(_that.user);case _:
+return $default(_that.user,_that.accessToken,_that.refreshToken,_that.expiryTime);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +203,10 @@ return $default(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserEntity user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserEntity user,  String accessToken,  String refreshToken,  DateTime expiryTime)?  $default,) {final _that = this;
 switch (_that) {
 case _SignUpResEntity() when $default != null:
-return $default(_that.user);case _:
+return $default(_that.user,_that.accessToken,_that.refreshToken,_that.expiryTime);case _:
   return null;
 
 }
@@ -215,10 +218,13 @@ return $default(_that.user);case _:
 
 
 class _SignUpResEntity extends SignUpResEntity {
-   _SignUpResEntity({required this.user}): super._();
+   _SignUpResEntity({required this.user, required this.accessToken, required this.refreshToken, required this.expiryTime}): super._();
   
 
 @override final  UserEntity user;
+@override final  String accessToken;
+@override final  String refreshToken;
+@override final  DateTime expiryTime;
 
 /// Create a copy of SignUpResEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -230,16 +236,16 @@ _$SignUpResEntityCopyWith<_SignUpResEntity> get copyWith => __$SignUpResEntityCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignUpResEntity&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignUpResEntity&&(identical(other.user, user) || other.user == user)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.expiryTime, expiryTime) || other.expiryTime == expiryTime));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode => Object.hash(runtimeType,user,accessToken,refreshToken,expiryTime);
 
 @override
 String toString() {
-  return 'SignUpResEntity(user: $user)';
+  return 'SignUpResEntity(user: $user, accessToken: $accessToken, refreshToken: $refreshToken, expiryTime: $expiryTime)';
 }
 
 
@@ -250,7 +256,7 @@ abstract mixin class _$SignUpResEntityCopyWith<$Res> implements $SignUpResEntity
   factory _$SignUpResEntityCopyWith(_SignUpResEntity value, $Res Function(_SignUpResEntity) _then) = __$SignUpResEntityCopyWithImpl;
 @override @useResult
 $Res call({
- UserEntity user
+ UserEntity user, String accessToken, String refreshToken, DateTime expiryTime
 });
 
 
@@ -267,10 +273,13 @@ class __$SignUpResEntityCopyWithImpl<$Res>
 
 /// Create a copy of SignUpResEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? user = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? user = null,Object? accessToken = null,Object? refreshToken = null,Object? expiryTime = null,}) {
   return _then(_SignUpResEntity(
 user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as UserEntity,
+as UserEntity,accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
+as String,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
+as String,expiryTime: null == expiryTime ? _self.expiryTime : expiryTime // ignore: cast_nullable_to_non_nullable
+as DateTime,
   ));
 }
 

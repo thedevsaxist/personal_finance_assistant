@@ -101,56 +101,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       },
                       onChanged: (pass) => ref.read(signUpScreenProvider.notifier).updatePassword(pass),
                     ),
-                    AppTextField(
-                      hintText: "First Name",
-                      controller: firstNameController,
-                      keyboardType: TextInputType.name,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return "First name required";
-                        }
-                        if (RegExp(r'[0-9]').hasMatch(value)) {
-                          return "No way that's your name";
-                        }
-
-                        return null;
-                      },
-                      onChanged: (name) => ref.read(signUpScreenProvider.notifier).updateFirstName(name),
-                    ),
-
-                    AppTextField(
-                      hintText: "Last Name",
-                      controller: lastNameController,
-                      keyboardType: TextInputType.name,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return "Last name required";
-                        }
-                        if (RegExp(r'[0-9]').hasMatch(value)) {
-                          return "No way that's your name";
-                        }
-
-                        return null;
-                      },
-                      onChanged: (name) => ref.read(signUpScreenProvider.notifier).updateLastName(name),
-                    ),
-                    AppTextField(
-                      hintText: "Phone Number",
-                      controller: phonNumberController,
-                      keyboardType: TextInputType.phone,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return "Phone number required";
-                        }
-                        if (RegExp(r'[a-z]').hasMatch(value) || RegExp(r'[A-Z]').hasMatch(value)) {
-                          return "Really? Alphabets in your phone number?";
-                        }
-
-                        return null;
-                      },
-                      onChanged: (phoneNumber) =>
-                          ref.read(signUpScreenProvider.notifier).updatePhoneNumber(phoneNumber),
-                    ),
                   ],
                 ),
               ),
@@ -158,14 +108,16 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               SizedBox(height: 32.h),
 
               PrimaryButton(
-                label: "Sign up",
+                label: "Continue",
                 isLoading: ref.watch(signUpScreenProvider).isLoading,
                 fill: true,
-                onTap: () {
+                onTap:(ref.watch(signUpScreenProvider).email.isNotEmpty &&
+                        ref.watch(signUpScreenProvider).password.isNotEmpty)
+                    ?  () {
                   if (formKey.currentState!.validate()) {
-                    ref.read(signUpScreenProvider.notifier).signUp();
+                    context.router.push(const OnboardingRoute());
                   }
-                },
+                }:null  ,
               ),
 
               SizedBox(height: 32.h),

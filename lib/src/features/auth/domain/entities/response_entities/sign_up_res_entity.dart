@@ -8,27 +8,27 @@ part 'sign_up_res_entity.freezed.dart';
 abstract class SignUpResEntity with _$SignUpResEntity {
   factory SignUpResEntity({
     required UserEntity user,
-    // required String accessToken,
-    // required String refreshToken,
-    // required String expiryTime,
+    required String accessToken,
+    required String refreshToken,
+    required DateTime expiryTime,
   }) = _SignUpResEntity;
 
   SignUpResEntity._();
 
   factory SignUpResEntity.fromModel(SignUpResModel model) {
     return SignUpResEntity(
-      // accessToken: model.accessToken,
-      // refreshToken: model.refreshToken,
-      // expiryTime: model.expiryTime,
+      accessToken: model.accessToken,
+      refreshToken: model.refreshToken,
+      expiryTime: model.expiryTime,
       user: UserEntity.fromModel(model.user),
     );
   }
 
   SignUpResModel toModel() {
     return SignUpResModel(
-      // accessToken: accessToken,
-      // refreshToken: refreshToken,
-      // expiryTime: expiryTime,
+      accessToken: accessToken,
+      refreshToken: refreshToken,
+      expiryTime: expiryTime,
       user: user.toModel(),
     );
   }

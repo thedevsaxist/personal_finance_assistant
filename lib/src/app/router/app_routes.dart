@@ -5,6 +5,7 @@
 class AppRoutes {
   static final loginScreen = "/login";
   static final signupScreen = "/signup";
+  static final onboardingScreen = "/onboarding";
 
   static final homeScreen = "/home";
   static final transactionHistoryPage = '/transaction-history';

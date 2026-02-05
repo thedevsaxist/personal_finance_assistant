@@ -13,6 +13,9 @@ _SignUpReqModel _$SignUpReqModelFromJson(Map<String, dynamic> json) =>
       lastName: json['lastName'] as String,
       email: json['email'] as String,
       phoneNumber: json['phoneNumber'] as String,
+      age: (json['age'] as num).toInt(),
+      occupation: json['occupation'] as String,
+      balance: (json['balance'] as num).toDouble(),
     );
 
 Map<String, dynamic> _$SignUpReqModelToJson(_SignUpReqModel instance) =>
@@ -22,4 +25,7 @@ Map<String, dynamic> _$SignUpReqModelToJson(_SignUpReqModel instance) =>
       'lastName': instance.lastName,
       'email': instance.email,
       'phoneNumber': instance.phoneNumber,
+      'age': instance.age,
+      'occupation': instance.occupation,
+      'balance': instance.balance,
     };

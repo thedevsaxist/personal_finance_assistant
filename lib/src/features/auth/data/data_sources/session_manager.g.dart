@@ -33,7 +33,7 @@ final class SessionManagerProvider
   SessionManager create() => SessionManager();
 }
 
-String _$sessionManagerHash() => r'fb50631b114ad00b530d357835dc0f6482b85b6c';
+String _$sessionManagerHash() => r'dd89b3b9f4e21fce8d7f55d649a2749afcbbe1be';
 
 abstract class _$SessionManager extends $AsyncNotifier<AuthSessionState> {
   FutureOr<AuthSessionState> build();

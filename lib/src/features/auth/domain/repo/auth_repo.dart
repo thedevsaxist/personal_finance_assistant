@@ -29,4 +29,5 @@ abstract class AuthRepo {
   Future<AuthSessionEntity?> loadSession();
 
   Future<void> logout();
+  Future<ApiResults<void>> deleteAccount();
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:personal_finance_assistant/starter_kit.dart';
 
+import '../../../../core/utils/currency_formatter.dart';
 import '../../../../shared/enums/transaction_type_enum.dart';
 import '../notifiers/home_screen_notifier.dart';
 
@@ -63,7 +64,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             builder: (context) => AlertDialog(
                               title: const Text("Delete Transaction"),
                               content: Text(
-                                "Do you want to delete the ${transaction.type.name} transaction of ₦${transaction.amount.toStringAsFixed(2)}?",
+                                "Do you want to delete the ${transaction.type.name} transaction of ${CurrencyFormatter.format(transaction.amount)}?",
                               ),
                               actions: [
                                 TextButton(
@@ -103,7 +104,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           title: Text(transaction.category),
                           subtitle: Text(transaction.note ?? ''),
                           trailing: Text(
-                            '${transaction.type == TransactionType.income ? "+" : "-"} ₦${transaction.amount.toStringAsFixed(2)}',
+                            '${transaction.type == TransactionType.income ? "+" : "-"} ${CurrencyFormatter.format(transaction.amount)}',
                             style: TextStyle(
                               color: transaction.type == TransactionType.income
                                   ? AppColors.successMain
@@ -138,11 +139,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Edit Balance"),
         content: TextField(
           controller: controller,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(labelText: "New Balance", prefixText: "₦ "),
+          decoration: const InputDecoration(labelText: "New Balance", prefixText: "₦"),
           autofocus: true,
         ),
         actions: [
@@ -191,7 +191,7 @@ class _SummaryCard extends StatelessWidget {
           const Text("Total Balance", style: TextStyle(color: Colors.white70)),
           const SizedBox(height: 8),
           Text(
-            "₦${balance.toStringAsFixed(2)}",
+            CurrencyFormatter.format(balance),
             style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 20),
@@ -220,7 +220,7 @@ class _SummaryCard extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          "₦${amount.toStringAsFixed(2)}",
+          CurrencyFormatter.format(amount),
           style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
         ),
       ],
@@ -300,7 +300,12 @@ class _AddTransactionSheetState extends ConsumerState<_AddTransactionSheet> {
           TextField(
             controller: _amountController,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: const InputDecoration(labelText: "Amount", prefixText: "₦500 ", border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+              labelText: "Amount",
+              prefixText: "₦",
+              hintText: "5,000",
+              border: OutlineInputBorder(),
+            ),
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(

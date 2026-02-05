@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:personal_finance_assistant/src/core/notification/in_app_notification.dart';
-import 'package:personal_finance_assistant/src/core/utils/loading_utils/loading_provider.dart';
+import 'package:personal_finance_assistant/src/core/core.dart';
 
 class GlobalLoadingListener extends ConsumerWidget {
   final Widget child;
@@ -21,18 +20,29 @@ class GlobalLoadingListener extends ConsumerWidget {
     });
 
     ref.listen<InAppNotificationFormat?>(inAppNotificationProvider, (prev, next) {
+      debugPrint("GlobalLoadingListener: Notification received: ${next?.message}");
       if (next == null) return;
 
-      final loadingState = ref.read(globalLoadingProvider);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final loadingState = ref.read(globalLoadingProvider);
 
-      if (loadingState > 0) {
-        EasyLoading.dismiss();
-      }
+        if (loadingState > 0) {
+          EasyLoading.dismiss();
+        }
 
-      final navigatorContext = navigatorKey.currentContext!;
-      InAppNotification.show(format: next, context: navigatorContext);
+        final navigatorContext = navigatorKey.currentContext;
+        if (navigatorContext == null) {
+          debugPrint("GlobalLoadingListener: navigatorContext is null!");
+          return;
+        }
 
-      ref.read(inAppNotificationProvider.notifier).clear();
+        InAppNotification.show(
+          format: InAppNotificationFormat(message: next.message, type: next.type),
+          context: navigatorContext,
+        );
+
+        ref.read(inAppNotificationProvider.notifier).clear();
+      });
     });
 
     return child;

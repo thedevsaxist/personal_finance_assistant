@@ -10,6 +10,7 @@ class ApiResults<T> with _$ApiResults<T> {
 
 @freezed
 class NetworkException with _$NetworkException {
+  const NetworkException._();
   const factory NetworkException.requestCancelled() = RequestCancelled;
   const factory NetworkException.unauthorizedRequest(String? reason) = UnauthorizedRequest;
   const factory NetworkException.forbidden(String? reason) = Forbidden;
@@ -20,4 +21,17 @@ class NetworkException with _$NetworkException {
   const factory NetworkException.noInternetConnection() = NoInternetConnection;
   const factory NetworkException.timeout() = Timeout;
   const factory NetworkException.unexpectedError(String? reason) = UnexpectedError;
+
+  String get message => when(
+    requestCancelled: () => "Request was cancelled",
+    unauthorizedRequest: (reason) => reason ?? "Unauthorized request",
+    forbidden: (reason) => reason ?? "Access forbidden",
+    badRequest: (reason) => reason ?? "Bad request",
+    badResponse: (reason) => reason ?? "Bad response from server",
+    notFound: (reason) => reason ?? "Resource not found",
+    internalServerError: (reason) => reason ?? "Internal server error",
+    noInternetConnection: () => "No internet connection",
+    timeout: () => "Request timeout",
+    unexpectedError: (reason) => reason ?? "An unexpected error occurred",
+  );
 }

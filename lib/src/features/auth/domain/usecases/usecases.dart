@@ -9,3 +9,4 @@ export 'resend_otp_usecase.dart';
 export 'reset_password_usecase.dart';
 export 'signup_usecase.dart';
 export 'verify_email_usecase.dart';
+export 'delete_account_usecase.dart';

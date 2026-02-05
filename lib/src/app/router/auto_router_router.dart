@@ -28,6 +28,7 @@ class AutoRouterRouter extends RootStackRouter {
     // auth routes
     AutoRoute(path: AppRoutes.loginScreen, page: LoginRoute.page),
     AutoRoute(path: AppRoutes.signupScreen, page: SignUpRoute.page),
+    AutoRoute(path: AppRoutes.onboardingScreen, page: OnboardingRoute.page),
 
     // main app routes
     AutoRoute(path: AppRoutes.homeScreen, page: HomeRoute.page),

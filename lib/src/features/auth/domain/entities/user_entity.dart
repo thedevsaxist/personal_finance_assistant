@@ -11,6 +11,10 @@ abstract class UserEntity with _$UserEntity {
     required String lastName,
     required String email,
     required String phoneNumber,
+    required int age,
+    required String occupation,
+    required double balance,
+    String? profileImageUrl,
   }) = _UserEntity;
 
   UserEntity._();
@@ -22,9 +26,22 @@ abstract class UserEntity with _$UserEntity {
       email: model.email,
       phoneNumber: model.phoneNumber,
       id: model.id,
+      age: model.age,
+      occupation: model.occupation,
+      balance: model.balance,
+      profileImageUrl: model.profileImageUrl,
     );
   }
 
-  UserModel toModel() =>
-      UserModel(id: id, email: email, lastName: lastName, firstName: firstName, phoneNumber: phoneNumber);
+  UserModel toModel() => UserModel(
+    id: id,
+    email: email,
+    lastName: lastName,
+    firstName: firstName,
+    phoneNumber: phoneNumber,
+    age: age,
+    occupation: occupation,
+    balance: balance,
+    profileImageUrl: profileImageUrl,
+  );
 }

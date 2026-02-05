@@ -535,8 +535,8 @@ return unexpectedError(_that.reason);case _:
 /// @nodoc
 
 
-class RequestCancelled implements NetworkException {
-  const RequestCancelled();
+class RequestCancelled extends NetworkException {
+  const RequestCancelled(): super._();
   
 
 
@@ -567,8 +567,8 @@ String toString() {
 /// @nodoc
 
 
-class UnauthorizedRequest implements NetworkException {
-  const UnauthorizedRequest(this.reason);
+class UnauthorizedRequest extends NetworkException {
+  const UnauthorizedRequest(this.reason): super._();
   
 
  final  String? reason;
@@ -633,8 +633,8 @@ as String?,
 /// @nodoc
 
 
-class Forbidden implements NetworkException {
-  const Forbidden(this.reason);
+class Forbidden extends NetworkException {
+  const Forbidden(this.reason): super._();
   
 
  final  String? reason;
@@ -699,8 +699,8 @@ as String?,
 /// @nodoc
 
 
-class BadRequest implements NetworkException {
-  const BadRequest(this.reason);
+class BadRequest extends NetworkException {
+  const BadRequest(this.reason): super._();
   
 
  final  String? reason;
@@ -765,8 +765,8 @@ as String?,
 /// @nodoc
 
 
-class BadResponse implements NetworkException {
-  const BadResponse(this.reason);
+class BadResponse extends NetworkException {
+  const BadResponse(this.reason): super._();
   
 
  final  String? reason;
@@ -831,8 +831,8 @@ as String?,
 /// @nodoc
 
 
-class NotFound implements NetworkException {
-  const NotFound(this.reason);
+class NotFound extends NetworkException {
+  const NotFound(this.reason): super._();
   
 
  final  String? reason;
@@ -897,8 +897,8 @@ as String?,
 /// @nodoc
 
 
-class InternalServerError implements NetworkException {
-  const InternalServerError(this.reason);
+class InternalServerError extends NetworkException {
+  const InternalServerError(this.reason): super._();
   
 
  final  String? reason;
@@ -963,8 +963,8 @@ as String?,
 /// @nodoc
 
 
-class NoInternetConnection implements NetworkException {
-  const NoInternetConnection();
+class NoInternetConnection extends NetworkException {
+  const NoInternetConnection(): super._();
   
 
 
@@ -995,8 +995,8 @@ String toString() {
 /// @nodoc
 
 
-class Timeout implements NetworkException {
-  const Timeout();
+class Timeout extends NetworkException {
+  const Timeout(): super._();
   
 
 
@@ -1027,8 +1027,8 @@ String toString() {
 /// @nodoc
 
 
-class UnexpectedError implements NetworkException {
-  const UnexpectedError(this.reason);
+class UnexpectedError extends NetworkException {
+  const UnexpectedError(this.reason): super._();
   
 
  final  String? reason;

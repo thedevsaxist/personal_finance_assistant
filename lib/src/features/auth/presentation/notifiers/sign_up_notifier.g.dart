@@ -42,7 +42,7 @@ final class SignUpScreenNotifierProvider
 }
 
 String _$signUpScreenNotifierHash() =>
-    r'879b47505359500265d9a855ebf6af0f8c1c9911';
+    r'0f332a4d62d3a6ed41d54036abb2db5d54529a97';
 
 abstract class _$SignUpScreenNotifier extends $Notifier<SignUpState> {
   SignUpState build();

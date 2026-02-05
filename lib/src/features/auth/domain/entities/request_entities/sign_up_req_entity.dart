@@ -11,6 +11,9 @@ abstract class SignUpReqEntity with _$SignUpReqEntity {
     required String lastName,
     required String email,
     required String phoneNumber,
+    required int age,
+    required String occupation,
+    required double balance,
   }) = _SignUpReqEntity;
 
   SignUpReqEntity._();
@@ -22,6 +25,9 @@ abstract class SignUpReqEntity with _$SignUpReqEntity {
       firstName: model.firstName,
       lastName: model.lastName,
       phoneNumber: model.phoneNumber,
+      age: model.age,
+      occupation: model.occupation,
+      balance: model.balance,
     );
   }
 
@@ -32,6 +38,9 @@ abstract class SignUpReqEntity with _$SignUpReqEntity {
       firstName: firstName,
       lastName: lastName,
       phoneNumber: phoneNumber,
+      age: age,
+      occupation: occupation,
+      balance: balance,
     );
   }
 }

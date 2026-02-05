@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:personal_finance_assistant/starter_kit.dart';
 
+import '../../../../core/utils/currency_formatter.dart';
 import '../../../../shared/enums/transaction_type_enum.dart';
 import '../notifiers/home_screen_notifier.dart';
 
@@ -58,7 +59,7 @@ class TransactionHistoryPage extends ConsumerWidget {
                             builder: (context) => AlertDialog(
                               title: const Text("Delete Transaction"),
                               content: Text(
-                                "Do you want to delete the ${transaction.type.name} transaction of ₦${transaction.amount.toStringAsFixed(2)}?",
+                                "Do you want to delete the ${transaction.type.name} transaction of ${CurrencyFormatter.format(transaction.amount)}?",
                               ),
                               actions: [
                                 TextButton(
@@ -121,7 +122,7 @@ class TransactionHistoryPage extends ConsumerWidget {
                                   )
                                 : null,
                             trailing: Text(
-                              '${isIncome ? "+" : "-"} ₦${transaction.amount.toStringAsFixed(2)}',
+                              '${isIncome ? "+" : "-"} ${CurrencyFormatter.format(transaction.amount)}',
                               style: TextStyle(
                                 color: isIncome ? AppColors.successMain : AppColors.errorMain,
                                 fontWeight: FontWeight.bold,

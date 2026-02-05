@@ -39,6 +39,7 @@ class InAppNotification {
     Duration? snackbarDuration,
     // required ToastNotificationType type,
   }) {
+    debugPrint("Showing InAppNotification: ${format.message}");
     DelightToastBar(
       snackbarDuration: snackbarDuration ?? const Duration(milliseconds: 3000),
       autoDismiss: true,
@@ -47,25 +48,28 @@ class InAppNotification {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
           child: Container(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(12.0),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(999),
-              boxShadow: [BoxShadow(spreadRadius: 1, blurRadius: 2, offset: Offset(0, 2), color: Colors.black12)],
+              boxShadow: const [BoxShadow(spreadRadius: 1, blurRadius: 4, offset: Offset(0, 2), color: Colors.black12)],
             ),
             child: Row(
-              spacing: 8.0,
-
               children: [
                 format.type == ToastNotificationType.success
                     ? Icon(Icons.check_circle, color: AppColors.successMain)
                     : Icon(Icons.cancel, color: AppColors.errorMain),
-
-                Text(format.message, style: TextStyle(fontWeight: FontWeight.bold)),
-
-                const Spacer(),
-
-                Icon(CupertinoIcons.xmark_circle, color: Colors.black),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    format.message,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Icon(CupertinoIcons.xmark_circle, color: Colors.black),
               ],
             ),
           ),

@@ -42,7 +42,7 @@ final class ProfileScreenNotifierProvider
 }
 
 String _$profileScreenNotifierHash() =>
-    r'163b1f0c9f257e86ec156b4ef63105c4ae2e6bb0';
+    r'4700d2cfdd66db5c4c54e0ff4844a530bccfaf55';
 
 abstract class _$ProfileScreenNotifier extends $Notifier<void> {
   void build();

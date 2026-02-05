@@ -5,7 +5,7 @@ import 'package:personal_finance_assistant/src/features/auth/domain/entities/aut
 part 'auth_session_state.freezed.dart';
 
 @freezed
-abstract class AuthSessionState with _$AuthSessionState {
+class AuthSessionState with _$AuthSessionState {
   // const factory AuthSessionState.loading() = _Loading;
   const factory AuthSessionState.authenticated(AuthSessionEntity user) = _Authenticated;
   const factory AuthSessionState.unauthenticated() = _Unauthenticated;

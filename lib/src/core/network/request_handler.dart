@@ -19,8 +19,15 @@ mixin RequestHandler {
     try {
       return await request();
     } catch (e, st) {
-      ref.read(loggerServiceProvider).e("Request failed", e, st);
-      return ApiResults.failure(mapException(e));
+      ref.read(loggerServiceProvider).e("RequestHandler: Request failed", e, st);
+      final error = mapException(e);
+      // ref.read(loggerServiceProvider).w("RequestHandler: showing notification for error: ${error.message}");
+
+      ref
+          .read(inAppNotificationProvider.notifier)
+          .show(InAppNotificationFormat(message: error.message, type: ToastNotificationType.error));
+
+      return ApiResults.failure(error);
     } finally {
       if (isLoading) {
         ref.read(globalLoadingProvider.notifier).stop();

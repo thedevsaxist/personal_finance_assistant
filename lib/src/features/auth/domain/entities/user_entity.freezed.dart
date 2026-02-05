@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserEntity {
 
- String get id; String get firstName; String get lastName; String get email; String get phoneNumber;
+ String get id; String get firstName; String get lastName; String get email; String get phoneNumber; int get age; String get occupation; double get balance; String? get profileImageUrl;
 /// Create a copy of UserEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $UserEntityCopyWith<UserEntity> get copyWith => _$UserEntityCopyWithImpl<UserEnt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.age, age) || other.age == age)&&(identical(other.occupation, occupation) || other.occupation == occupation)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,email,phoneNumber);
+int get hashCode => Object.hash(runtimeType,id,firstName,lastName,email,phoneNumber,age,occupation,balance,profileImageUrl);
 
 @override
 String toString() {
-  return 'UserEntity(id: $id, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber)';
+  return 'UserEntity(id: $id, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber, age: $age, occupation: $occupation, balance: $balance, profileImageUrl: $profileImageUrl)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $UserEntityCopyWith<$Res>  {
   factory $UserEntityCopyWith(UserEntity value, $Res Function(UserEntity) _then) = _$UserEntityCopyWithImpl;
 @useResult
 $Res call({
- String id, String firstName, String lastName, String email, String phoneNumber
+ String id, String firstName, String lastName, String email, String phoneNumber, int age, String occupation, double balance, String? profileImageUrl
 });
 
 
@@ -62,14 +62,18 @@ class _$UserEntityCopyWithImpl<$Res>
 
 /// Create a copy of UserEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? phoneNumber = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? phoneNumber = null,Object? age = null,Object? occupation = null,Object? balance = null,Object? profileImageUrl = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
-as String,
+as String,age: null == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
+as int,occupation: null == occupation ? _self.occupation : occupation // ignore: cast_nullable_to_non_nullable
+as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as double,profileImageUrl: freezed == profileImageUrl ? _self.profileImageUrl : profileImageUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -154,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String firstName,  String lastName,  String email,  String phoneNumber)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String firstName,  String lastName,  String email,  String phoneNumber,  int age,  String occupation,  double balance,  String? profileImageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserEntity() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneNumber);case _:
+return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneNumber,_that.age,_that.occupation,_that.balance,_that.profileImageUrl);case _:
   return orElse();
 
 }
@@ -175,10 +179,10 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneN
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String firstName,  String lastName,  String email,  String phoneNumber)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String firstName,  String lastName,  String email,  String phoneNumber,  int age,  String occupation,  double balance,  String? profileImageUrl)  $default,) {final _that = this;
 switch (_that) {
 case _UserEntity():
-return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneNumber);case _:
+return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneNumber,_that.age,_that.occupation,_that.balance,_that.profileImageUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +199,10 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneN
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String firstName,  String lastName,  String email,  String phoneNumber)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String firstName,  String lastName,  String email,  String phoneNumber,  int age,  String occupation,  double balance,  String? profileImageUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _UserEntity() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneNumber);case _:
+return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneNumber,_that.age,_that.occupation,_that.balance,_that.profileImageUrl);case _:
   return null;
 
 }
@@ -210,7 +214,7 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phoneN
 
 
 class _UserEntity extends UserEntity {
-   _UserEntity({required this.id, required this.firstName, required this.lastName, required this.email, required this.phoneNumber}): super._();
+   _UserEntity({required this.id, required this.firstName, required this.lastName, required this.email, required this.phoneNumber, required this.age, required this.occupation, required this.balance, this.profileImageUrl}): super._();
   
 
 @override final  String id;
@@ -218,6 +222,10 @@ class _UserEntity extends UserEntity {
 @override final  String lastName;
 @override final  String email;
 @override final  String phoneNumber;
+@override final  int age;
+@override final  String occupation;
+@override final  double balance;
+@override final  String? profileImageUrl;
 
 /// Create a copy of UserEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +237,16 @@ _$UserEntityCopyWith<_UserEntity> get copyWith => __$UserEntityCopyWithImpl<_Use
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.age, age) || other.age == age)&&(identical(other.occupation, occupation) || other.occupation == occupation)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,email,phoneNumber);
+int get hashCode => Object.hash(runtimeType,id,firstName,lastName,email,phoneNumber,age,occupation,balance,profileImageUrl);
 
 @override
 String toString() {
-  return 'UserEntity(id: $id, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber)';
+  return 'UserEntity(id: $id, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber, age: $age, occupation: $occupation, balance: $balance, profileImageUrl: $profileImageUrl)';
 }
 
 
@@ -249,7 +257,7 @@ abstract mixin class _$UserEntityCopyWith<$Res> implements $UserEntityCopyWith<$
   factory _$UserEntityCopyWith(_UserEntity value, $Res Function(_UserEntity) _then) = __$UserEntityCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String firstName, String lastName, String email, String phoneNumber
+ String id, String firstName, String lastName, String email, String phoneNumber, int age, String occupation, double balance, String? profileImageUrl
 });
 
 
@@ -266,14 +274,18 @@ class __$UserEntityCopyWithImpl<$Res>
 
 /// Create a copy of UserEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? phoneNumber = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? phoneNumber = null,Object? age = null,Object? occupation = null,Object? balance = null,Object? profileImageUrl = freezed,}) {
   return _then(_UserEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
-as String,
+as String,age: null == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
+as int,occupation: null == occupation ? _self.occupation : occupation // ignore: cast_nullable_to_non_nullable
+as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as double,profileImageUrl: freezed == profileImageUrl ? _self.profileImageUrl : profileImageUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
