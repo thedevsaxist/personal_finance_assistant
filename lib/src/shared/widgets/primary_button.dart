@@ -64,7 +64,10 @@ class PrimaryButton extends StatelessWidget {
     this.padding,
     this.fontSize,
     this.backgroundColor,
+    this.isLoading = false,
   });
+
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -83,24 +86,29 @@ class PrimaryButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
         spacing: 8.w,
-        children: [
-          ?prefix,
-
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: AppTextStyle.bodyLarge.copyWith(
-              color: AppColors.white,
-              fontSize: 18.sp,
-              fontWeight: AppFontWeight.bold,
-              letterSpacing: .1,
-            ),
-          ),
-
-          ?suffix != null ? const Spacer() : null,
-
-          ?suffix,
-        ],
+        children: isLoading
+            ? [
+                SizedBox(
+                  height: 20.h,
+                  width: 20.h,
+                  child: const CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                ),
+              ]
+            : [
+                if (prefix != null) prefix!,
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyle.bodyLarge.copyWith(
+                    color: AppColors.white,
+                    fontSize: 18.sp,
+                    fontWeight: AppFontWeight.bold,
+                    letterSpacing: .1,
+                  ),
+                ),
+                if (suffix != null) const Spacer(),
+                if (suffix != null) suffix!,
+              ],
       ),
     );
   }

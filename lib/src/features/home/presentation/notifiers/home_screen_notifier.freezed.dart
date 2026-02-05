@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HomeState {
 
- List<FinancialTransaction> get transactions;
+ List<FinancialTransaction> get transactions; double get balance;
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $HomeStateCopyWith<HomeState> get copyWith => _$HomeStateCopyWithImpl<HomeState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&const DeepCollectionEquality().equals(other.transactions, transactions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&const DeepCollectionEquality().equals(other.transactions, transactions)&&(identical(other.balance, balance) || other.balance == balance));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(transactions));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(transactions),balance);
 
 @override
 String toString() {
-  return 'HomeState(transactions: $transactions)';
+  return 'HomeState(transactions: $transactions, balance: $balance)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $HomeStateCopyWith<$Res>  {
   factory $HomeStateCopyWith(HomeState value, $Res Function(HomeState) _then) = _$HomeStateCopyWithImpl;
 @useResult
 $Res call({
- List<FinancialTransaction> transactions
+ List<FinancialTransaction> transactions, double balance
 });
 
 
@@ -62,10 +62,11 @@ class _$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? transactions = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? transactions = null,Object? balance = null,}) {
   return _then(_self.copyWith(
 transactions: null == transactions ? _self.transactions : transactions // ignore: cast_nullable_to_non_nullable
-as List<FinancialTransaction>,
+as List<FinancialTransaction>,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 
@@ -150,10 +151,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<FinancialTransaction> transactions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<FinancialTransaction> transactions,  double balance)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.transactions);case _:
+return $default(_that.transactions,_that.balance);case _:
   return orElse();
 
 }
@@ -171,10 +172,10 @@ return $default(_that.transactions);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<FinancialTransaction> transactions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<FinancialTransaction> transactions,  double balance)  $default,) {final _that = this;
 switch (_that) {
 case _HomeState():
-return $default(_that.transactions);case _:
+return $default(_that.transactions,_that.balance);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -191,10 +192,10 @@ return $default(_that.transactions);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<FinancialTransaction> transactions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<FinancialTransaction> transactions,  double balance)?  $default,) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.transactions);case _:
+return $default(_that.transactions,_that.balance);case _:
   return null;
 
 }
@@ -206,7 +207,7 @@ return $default(_that.transactions);case _:
 
 
 class _HomeState implements HomeState {
-  const _HomeState({final  List<FinancialTransaction> transactions = const []}): _transactions = transactions;
+  const _HomeState({final  List<FinancialTransaction> transactions = const [], this.balance = 0.0}): _transactions = transactions;
   
 
  final  List<FinancialTransaction> _transactions;
@@ -216,6 +217,7 @@ class _HomeState implements HomeState {
   return EqualUnmodifiableListView(_transactions);
 }
 
+@override@JsonKey() final  double balance;
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -227,16 +229,16 @@ _$HomeStateCopyWith<_HomeState> get copyWith => __$HomeStateCopyWithImpl<_HomeSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&const DeepCollectionEquality().equals(other._transactions, _transactions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&const DeepCollectionEquality().equals(other._transactions, _transactions)&&(identical(other.balance, balance) || other.balance == balance));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_transactions));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_transactions),balance);
 
 @override
 String toString() {
-  return 'HomeState(transactions: $transactions)';
+  return 'HomeState(transactions: $transactions, balance: $balance)';
 }
 
 
@@ -247,7 +249,7 @@ abstract mixin class _$HomeStateCopyWith<$Res> implements $HomeStateCopyWith<$Re
   factory _$HomeStateCopyWith(_HomeState value, $Res Function(_HomeState) _then) = __$HomeStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<FinancialTransaction> transactions
+ List<FinancialTransaction> transactions, double balance
 });
 
 
@@ -264,10 +266,11 @@ class __$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? transactions = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? transactions = null,Object? balance = null,}) {
   return _then(_HomeState(
 transactions: null == transactions ? _self._transactions : transactions // ignore: cast_nullable_to_non_nullable
-as List<FinancialTransaction>,
+as List<FinancialTransaction>,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 

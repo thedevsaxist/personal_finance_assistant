@@ -20,10 +20,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final state = ref.watch(homeScreenProvider);
     final notifier = ref.read(homeScreenProvider.notifier);
 
-    final totalBalance = state.transactions.fold(
-      0.0,
-      (sum, t) => t.type == TransactionType.income ? sum + t.amount : sum - t.amount,
-    );
+    final totalBalance = state.balance;
 
     final totalIncome = state.transactions
         .where((t) => t.type == TransactionType.income)
@@ -35,56 +32,91 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text("Overview"), elevation: 0),
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: _SummaryCard(balance: totalBalance, income: totalIncome, expense: totalExpense),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.all(16),
-            sliver: SliverToBoxAdapter(
-              child: Text("Recent Transactions", style: Theme.of(context).textTheme.titleLarge),
+      body: RefreshIndicator(
+        onRefresh: () => ref.read(homeScreenProvider.notifier).refresh(),
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(
+              child: GestureDetector(
+                onLongPress: () => _showEditBalanceDialog(context, totalBalance),
+                child: _SummaryCard(balance: totalBalance, income: totalIncome, expense: totalExpense),
+              ),
             ),
-          ),
-          state.transactions.isEmpty
-              ? const SliverFillRemaining(hasScrollBody: false, child: Center(child: Text("No transactions yet")))
-              : SliverList(
-                  delegate: SliverChildBuilderDelegate((context, index) {
-                    final transaction = state.transactions[index];
-                    return Dismissible(
-                      key: ValueKey(transaction.id),
-                      onDismissed: (_) {
-                        notifier.removeTransaction(transaction.id);
-                      },
-                      background: Container(color: AppColors.errorBackground),
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: transaction.type == TransactionType.income
-                              ? AppColors.successBackground
-                              : AppColors.errorBackground,
-                          child: Icon(
-                            transaction.type == TransactionType.income ? Icons.arrow_downward : Icons.arrow_upward,
-                            color: transaction.type == TransactionType.income
-                                ? AppColors.successMain
-                                : AppColors.errorMain,
+            SliverPadding(
+              padding: const EdgeInsets.all(16),
+              sliver: SliverToBoxAdapter(
+                child: Text("Recent Transactions", style: Theme.of(context).textTheme.titleLarge),
+              ),
+            ),
+            state.transactions.isEmpty
+                ? const SliverFillRemaining(hasScrollBody: false, child: Center(child: Text("No transactions yet")))
+                : SliverList(
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      final transaction = state.transactions[index];
+                      return Dismissible(
+                        key: ValueKey(transaction.id),
+                        direction: DismissDirection.endToStart,
+                        confirmDismiss: (direction) async {
+                          return await showDialog(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              title: const Text("Delete Transaction"),
+                              content: Text(
+                                "Do you want to delete the ${transaction.type.name} transaction of ₦${transaction.amount.toStringAsFixed(2)}?",
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.of(context).pop(false),
+                                  child: const Text("Cancel"),
+                                ),
+                                TextButton(
+                                  onPressed: () => Navigator.of(context).pop(true),
+                                  style: TextButton.styleFrom(foregroundColor: AppColors.errorMain),
+                                  child: const Text("Delete"),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                        onDismissed: (_) {
+                          notifier.removeTransaction(transaction.id);
+                        },
+                        background: Container(
+                          alignment: Alignment.centerRight,
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          color: AppColors.errorBackground,
+                          child: Icon(Icons.delete, color: AppColors.errorMain),
+                        ),
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: transaction.type == TransactionType.income
+                                ? AppColors.successBackground
+                                : AppColors.errorBackground,
+                            child: Icon(
+                              transaction.type == TransactionType.income ? Icons.arrow_downward : Icons.arrow_upward,
+                              color: transaction.type == TransactionType.income
+                                  ? AppColors.successMain
+                                  : AppColors.errorMain,
+                            ),
+                          ),
+                          title: Text(transaction.category),
+                          subtitle: Text(transaction.note ?? ''),
+                          trailing: Text(
+                            '${transaction.type == TransactionType.income ? "+" : "-"} ₦${transaction.amount.toStringAsFixed(2)}',
+                            style: TextStyle(
+                              color: transaction.type == TransactionType.income
+                                  ? AppColors.successMain
+                                  : AppColors.errorMain,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                        title: Text(transaction.category),
-                        subtitle: Text(transaction.note ?? ''),
-                        trailing: Text(
-                          '${transaction.type == TransactionType.income ? "+" : "-"} \$${transaction.amount.toStringAsFixed(2)}',
-                          style: TextStyle(
-                            color: transaction.type == TransactionType.income
-                                ? AppColors.successMain
-                                : AppColors.errorMain,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    );
-                  }, childCount: state.transactions.length),
-                ),
-        ],
+                      );
+                    }, childCount: state.transactions.length),
+                  ),
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddTransactionSheet(context),
@@ -98,6 +130,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       context: context,
       isScrollControlled: true,
       builder: (context) => const _AddTransactionSheet(),
+    );
+  }
+
+  void _showEditBalanceDialog(BuildContext context, double currentBalance) {
+    final controller = TextEditingController(text: currentBalance.toStringAsFixed(2));
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Edit Balance"),
+        content: TextField(
+          controller: controller,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: const InputDecoration(labelText: "New Balance", prefixText: "₦ "),
+          autofocus: true,
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
+          TextButton(
+            onPressed: () {
+              final newBalance = double.tryParse(controller.text);
+              if (newBalance != null) {
+                ref.read(homeScreenProvider.notifier).updateBalance(newBalance);
+                Navigator.pop(context);
+              }
+            },
+            child: const Text("Update"),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -130,7 +191,7 @@ class _SummaryCard extends StatelessWidget {
           const Text("Total Balance", style: TextStyle(color: Colors.white70)),
           const SizedBox(height: 8),
           Text(
-            "\$${balance.toStringAsFixed(2)}",
+            "₦${balance.toStringAsFixed(2)}",
             style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 20),
@@ -159,7 +220,7 @@ class _SummaryCard extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          "\$${amount.toStringAsFixed(2)}",
+          "₦${amount.toStringAsFixed(2)}",
           style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
         ),
       ],
@@ -239,7 +300,7 @@ class _AddTransactionSheetState extends ConsumerState<_AddTransactionSheet> {
           TextField(
             controller: _amountController,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: const InputDecoration(labelText: "Amount", prefixText: "\$ ", border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: "Amount", prefixText: "₦500 ", border: OutlineInputBorder()),
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(

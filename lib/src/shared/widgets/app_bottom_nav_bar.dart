@@ -33,7 +33,7 @@ class _AppBottomNavBarState extends State<AppBottomNavBar> {
         type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.rss_feed), label: 'Feed'),
+          BottomNavigationBarItem(icon: Icon(Icons.receipt), label: 'History'),
           BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notifications'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],

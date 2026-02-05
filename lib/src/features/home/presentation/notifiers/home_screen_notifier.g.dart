@@ -42,7 +42,7 @@ final class HomeScreenNotifierProvider
 }
 
 String _$homeScreenNotifierHash() =>
-    r'4024f0fa9fb64169fa326b5dbde96cbd4dc29cd4';
+    r'2178f638efacd88f1c604b0a887c3ce745252626';
 
 abstract class _$HomeScreenNotifier extends $Notifier<HomeState> {
   HomeState build();

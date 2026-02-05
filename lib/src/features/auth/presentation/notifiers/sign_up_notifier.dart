@@ -41,9 +41,13 @@ class SignUpScreenNotifier extends _$SignUpScreenNotifier {
         password: state.password,
       );
       await _sessionManager?.signUp(req);
-      state = state.copyWith(isLoading: false);
+      if (ref.mounted) {
+        state = state.copyWith(isLoading: false);
+      }
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: e.toString());
+      if (ref.mounted) {
+        state = state.copyWith(isLoading: false, error: e.toString());
+      }
     }
   }
 
@@ -51,4 +55,5 @@ class SignUpScreenNotifier extends _$SignUpScreenNotifier {
   void updateFirstName(String firstName) => state = state.copyWith(firstName: firstName);
   void updateLastName(String lastName) => state = state.copyWith(lastName: lastName);
   void updatePhoneNumber(String phoneNumber) => state = state.copyWith(phoneNumber: phoneNumber);
+  void updatePassword(String password) => state = state.copyWith(password: password);
 }

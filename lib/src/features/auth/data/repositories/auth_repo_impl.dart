@@ -79,6 +79,7 @@ class AuthRepoImpl extends _$AuthRepoImpl with RequestHandler implements AuthRep
       final response = await _supabaseClient.auth.signUp(
         email: req.email,
         password: req.password,
+        phone: req.phoneNumber,
         data: {'first_name': req.firstName, 'last_name': req.lastName, 'phone_number': req.phoneNumber},
       );
 

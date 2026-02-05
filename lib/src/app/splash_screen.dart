@@ -10,26 +10,18 @@ class SplashScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // final authState = ref.watch(sessionManagerProvider);
+    final authState = ref.watch(sessionManagerProvider);
 
-    ref.listen(sessionManagerProvider, (prev, next) {
-      next.when(
-        loading: () => null, // just show the loading indicator below
-        data: (state) {
-          state.when(
-            authenticated: (_) => WidgetsBinding.instance.addPostFrameCallback((_) {
-              context.router.replaceAll([AppBottomNavRoute()]);
-            }),
-            unauthenticated: () => WidgetsBinding.instance.addPostFrameCallback((_) {
-              context.router.replaceAll([LoginRoute()]);
-            }),
-          );
-        },
-        error: (_, __) => WidgetsBinding.instance.addPostFrameCallback((_) {
-          context.router.replaceAll([LoginRoute()]);
-        }),
-      );
-    });
+    authState.when(
+      loading: () {},
+      data: (state) {
+        state.when(
+          authenticated: (_) => _navigate(context, AppBottomNavRoute()),
+          unauthenticated: () => _navigate(context, LoginRoute()),
+        );
+      },
+      error: (_, __) => _navigate(context, LoginRoute()),
+    );
 
     return Scaffold(
       body: Center(
@@ -45,5 +37,11 @@ class SplashScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  void _navigate(BuildContext context, PageRouteInfo route) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.router.replaceAll([route]);
+    });
   }
 }

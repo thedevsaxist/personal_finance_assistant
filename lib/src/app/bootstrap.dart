@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:personal_finance_assistant/src/app/app.dart';
 import 'package:personal_finance_assistant/src/core/core.dart';
+import 'package:personal_finance_assistant/src/core/storage/balance_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> bootstrap() async {
@@ -55,6 +56,8 @@ Future<void> bootstrap() async {
   };
 
   await warmUpFont('SFProRounded');
+
+  await BalanceStorage.init();
 
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitDown, DeviceOrientation.portraitUp]);
 }

@@ -25,6 +25,8 @@ class SignUpScreen extends ConsumerStatefulWidget {
 
 class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  bool obscurePassword = true;
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController phonNumberController = TextEditingController();
@@ -59,6 +61,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              // Watch the provider to keep it alive
+              Visibility(visible: false, child: Text(ref.watch(signUpScreenProvider).hashCode.toString())),
               const Spacer(),
               Text(
                 "Sign up",
@@ -79,6 +83,23 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       keyboardType: TextInputType.emailAddress,
                       validator: (value) => emailValidator(value),
                       onChanged: (currentEmail) => ref.read(signUpScreenProvider.notifier).updateEmail(currentEmail),
+                    ),
+                    AppTextField(
+                      hintText: "Password",
+                      controller: passwordController,
+                      obscureText: obscurePassword,
+                      keyboardType: TextInputType.visiblePassword,
+                      toggleVisibility: () => setState(() => obscurePassword = !obscurePassword),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Password required";
+                        }
+                        if (value.length < 6) {
+                          return "Password must be at least 6 characters";
+                        }
+                        return null;
+                      },
+                      onChanged: (pass) => ref.read(signUpScreenProvider.notifier).updatePassword(pass),
                     ),
                     AppTextField(
                       hintText: "First Name",
@@ -138,6 +159,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
               PrimaryButton(
                 label: "Sign up",
+                isLoading: ref.watch(signUpScreenProvider).isLoading,
                 fill: true,
                 onTap: () {
                   if (formKey.currentState!.validate()) {
