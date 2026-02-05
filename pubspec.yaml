@@ -1,0 +1,140 @@
+name: starter_kit_supabase_version
+description: "A new starter kit Supabase version for Flutter projects, fitted with all the things
+  you need to get started and be 20% done without writing a single line of
+  code."
+publish_to: 'none'
+
+version: 1.0.0+2
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  auto_route: ^10.2.0
+  cached_network_image: ^3.4.1
+  clipboard: ^2.0.2
+  connectivity_plus: ^7.0.0
+  cupertino_icons: ^1.0.8
+  
+  delightful_toast: ^1.1.0
+  equatable: ^2.0.7
+  file_picker: ^10.3.3
+  firebase_messaging: 14.7.10
+  flutter:
+    sdk: flutter
+  flutter_dotenv: ^6.0.0
+  flutter_easyloading: ^3.0.5
+  flutter_gen: ^5.12.0
+  flutter_local_notifications: ^19.5.0
+  flutter_localizations:
+    sdk: flutter
+  flutter_native_splash: ^2.4.7
+  flutter_riverpod: ^3.0.3
+  flutter_screenutil: ^5.9.3
+  flutter_svg: ^2.2.1
+  fpdart: ^1.1.1
+  freezed: ^3.2.3
+  freezed_annotation: ^3.1.0
+  go_router: ^16.2.5
+  google_fonts: ^6.3.2
+  icons_plus: ^5.0.0
+  image_picker: ^1.2.0
+  intl: ^0.20.2
+  intl_phone_field: ^3.2.0
+  json_annotation: ^4.9.0
+  logger: ^2.6.2
+  pinput: ^5.0.2
+  riverpod_annotation: ^3.0.3
+  share_plus: ^12.0.0
+  shared_preferences: ^2.5.3
+  supabase_flutter: ^2.12.0
+  timeago: ^3.7.1
+  uicons: ^1.0.1
+
+dev_dependencies:
+  custom_lint: ^0.8.1
+  thedevwriter_custom_lints:
+    git:
+      url: https://github.com/thedevsaxist/thedevwriter_custom_lints.git
+      ref: prime
+  auto_route_generator: ^10.2.5
+  build_runner: ^2.7.1
+  flutter_gen_runner: ^5.12.0
+  flutter_launcher_icons: ^0.14.4
+
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+  json_serializable: ^6.11.1
+  mockito: ^5.5.0
+  mocktail: ^1.0.4
+  riverpod_generator: ^3.0.3
+
+scripts:
+  codegen: dart run build_runner build --delete-conflicting-outputs
+  watch_codegen: dart run build_runner watch --delete-conflicting-outputs
+
+flutter_gen:
+  output: lib/src/app/theme/gen/
+  line_length: 80
+
+  integrations:
+    image: true
+    flutter_svg: true
+
+  assets:
+    exclude:
+      - .env.dev
+      - .env.prod
+
+flutter:
+
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - .env.dev
+    - .env.prod
+    - assets/images/
+    - assets/images/logos/
+    - assets/images/png/
+    - assets/images/svg/
+    - assets/icons/
+    - assets/videos/
+    - assets/launcher/
+
+  fonts:
+    - family: SFProRounded
+      fonts:
+        - asset: assets/fonts/SFProRounded/SF-Pro-Rounded-Semibold.otf
+          weight: 700
+        - asset: assets/fonts/SFProRounded/SF-Pro-Rounded-Regular.otf
+          weight: 400
+        - asset: assets/fonts/SFProRounded/SF-Pro-Rounded-Bold.otf
+          weight: 600
+        - asset: assets/fonts/SFProRounded/SF-Pro-Rounded-Medium.otf
+          weight: 500
+        - asset: assets/fonts/SFProRounded/SF-Pro-Rounded-Heavy.otf
+          weight: 800
+    # flutter_native_splash:
+    #   color: "#04B9E8"
+    # image: assets/launcher/logo.png
+    #   android_12:
+    #     color: "#04B9E8"
+    # image: assets/launcher/logo.png
+  #   ios: true
+  #   android: true
+  #   web: false
+  # flutter_launcher_icons:
+  #   android: "launcher_icon"
+  #   ios: true
+  #   image_path: "assets/launcher/app_icon.png"
+  #   min_sdk_android: 21 # android min sdk min:16, default 21
+  # Optional: Adapt for iOS
+  # remove_alpha_ios: true  # iOS doesn't like transparency in app icons
+  # Optional: For web
+  # web:
+  #   generate: true
+  #   image_path: "assets/icon/icon.png"
+  #   background_color: "#hexcode"
+  #   theme_color: "#hexcode"
